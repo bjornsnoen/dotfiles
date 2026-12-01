@@ -35,6 +35,7 @@
     - dotnet-sdk
     - kitty
     - bitwarden
+    - karabiner-elements
     - font-fira-code-nerd-font
 
 - shell:
@@ -51,3 +52,14 @@
     ~/Library/Preferences/pnpm/rc: config/pnpm/rc
     ~/Library/Application Support/pypoetry/config.toml: config/pypoetry.toml
     ~/Library/Fonts/WifiFont.ttf: fonts/DejaVuSansMono-wifi-ramp.ttf
+
+- git:
+    "~/src/personal/us_keyboard_layout_norwegian_characters":
+      url: https://github.com/bjornsnoen/us_keyboard_layout_norwegian_characters
+      method: clone
+
+- shell:
+    - command: make -C ~/src/personal/us_keyboard_layout_norwegian_characters install-mac install-karabiner
+      description: Install the US Norwegian keyboard layout and Karabiner remaps
+      stdout: true
+      stderr: true
