@@ -15,6 +15,7 @@
 
 - brew:
     - bash
+    - wget
     - ca-certificates
     - coreutils
     - git
