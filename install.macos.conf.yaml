@@ -49,6 +49,25 @@
       stdout: true
       stderr: true
 
+- shell:
+    - command: |
+        set -e
+        if [ ! -d /Applications/AutoRaise.app ]; then
+          tmp="$(mktemp -d)"
+          curl --fail --location --silent --show-error --output "${tmp}/AutoRaise.dmg" \
+            https://github.com/sbmpost/AutoRaise/releases/download/v5.7/AutoRaise.dmg
+          hdiutil attach -nobrowse -readonly -mountpoint "${tmp}/mnt" "${tmp}/AutoRaise.dmg" >/dev/null
+          spctl --assess --type execute "${tmp}/mnt/AutoRaise.app"
+          ditto "${tmp}/mnt/AutoRaise.app" /Applications/AutoRaise.app
+          hdiutil detach "${tmp}/mnt" -quiet
+          rm -rf "${tmp}"
+        fi
+        defaults write com.sbmpost.AutoRaise autoRaiseDelay -int 105
+        defaults write com.sbmpost.AutoRaise enableOnLaunch -bool true
+      description: Install AutoRaise (focus follows mouse for AeroSpace) and its preferences
+      stdout: true
+      stderr: true
+
 - link:
     ~/.zshenv: platform/macos/zshenv
     ~/.zshrc.local: platform/macos/zshrc.local
