@@ -131,3 +131,5 @@ ensure_local_bin_first() {
 ensure_local_bin_first
 add-zsh-hook chpwd ensure_local_bin_first
 add-zsh-hook precmd ensure_local_bin_first
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
