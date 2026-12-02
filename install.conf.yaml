@@ -62,6 +62,7 @@
     ~/.aliases: home/aliases
     ~/.gitconfig: home/gitconfig
     ~/.gitignore: home/gitignore
+    ~/.config/git/allowed_signers: config/git/allowed_signers
     ~/.yarnrc.yml: config/yarn/yarnrc.yml
     ~/.zshenv:
       path: home/zshenv
@@ -74,6 +75,7 @@
     ~/.local/bin/azpr: scripts/azpr
     ~/.local/bin/copilot: scripts/copilot
     ~/.local/bin/osc52: scripts/osc52
+    ~/.local/bin/git-ssh-sign: scripts/git-ssh-sign
     ~/.local/bin/direnv-to-mise: scripts/migrate-envrc-aliases-to-mise.py
     ~/.local/bin/taskbar-autohide: scripts/taskbar-autohide
 

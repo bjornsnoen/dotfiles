@@ -15,3 +15,17 @@
 	defaultBranch = main
 [author]
 	email = bjorn@snoen.io
+[user]
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH/haUza7tJItq8gGGfePi91NkI6St8ETJQdQ1c9gL6q
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = git-ssh-sign
+	allowedSignersFile = ~/.config/git/allowed_signers
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+# Per-machine overrides, e.g. commit.gpgsign = false where no signing agent is reachable.
+[include]
+	path = ~/.gitconfig.local

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Signs git commits with the key in Bitwarden's SSH agent (git config gpg.ssh.program).
+# Only signing goes through Bitwarden; the shell's own SSH_AUTH_SOCK is left alone for ssh logins.
+# Without a local Bitwarden agent, it falls back to the inherited SSH_AUTH_SOCK, so a forwarded agent works.
+set -e
+
+candidates=(
+    "${BITWARDEN_SSH_AUTH_SOCK:-}"
+    "${HOME}/.bitwarden-ssh-agent.sock"
+    "${HOME}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+    "${HOME}/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
+    "${HOME}/snap/bitwarden/current/.bitwarden-ssh-agent.sock"
+)
+
+for socket in "${candidates[@]}"; do
+    if [[ -n "${socket}" && -S "${socket}" ]]; then
+        export SSH_AUTH_SOCK="${socket}"
+        break
+    fi
+done
+
+exec ssh-keygen "$@"
