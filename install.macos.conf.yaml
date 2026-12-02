@@ -68,6 +68,17 @@
       stdout: true
       stderr: true
 
+- shell:
+    - command: |
+        set -e
+        # Symbolic hotkey 64 is "Show Spotlight search"; parameters are ascii, keycode, modifiers.
+        defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+          '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>114</integer><integer>15</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+        /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+      description: Open Spotlight with cmd-r, like the launcher on Hyprland
+      stdout: true
+      stderr: true
+
 - link:
     ~/.zshenv: platform/macos/zshenv
     ~/.zshrc.local: platform/macos/zshrc.local

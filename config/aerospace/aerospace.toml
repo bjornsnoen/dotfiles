@@ -37,12 +37,20 @@ gaps.outer.right = 0
 [mode.main.binding]
     cmd-enter = 'exec-and-forget open -na kitty'
 
-    # Focus, as in Hyprland: j = left, k = right
-    cmd-j = 'focus left'
-    cmd-k = 'focus right'
+    # Focus, as in Hyprland: j = left, k = right, crossing onto the neighbouring monitor
+    cmd-j = 'focus --boundaries all-monitors-outer-frame left'
+    cmd-k = 'focus --boundaries all-monitors-outer-frame right'
+    # Hyprland's h = up, l = down; ctrl added because cmd-l is the browser address bar
+    cmd-ctrl-h = 'focus --boundaries all-monitors-outer-frame up'
+    cmd-ctrl-l = 'focus --boundaries all-monitors-outer-frame down'
     cmd-ctrl-j = 'move left'
     cmd-ctrl-k = 'move right'
 
+    # Lock, as Hyprland's SUPER + P (sleeping the display locks; password is required immediately)
+    cmd-p = 'exec-and-forget pmset displaysleepnow'
+
+    # Hyprland's close window. Also takes the combo from macOS's Lock Screen.
+    cmd-ctrl-q = 'close'
     cmd-ctrl-f = 'fullscreen'
     cmd-ctrl-v = 'layout floating tiling'
     cmd-ctrl-r = 'reload-config'
