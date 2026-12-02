@@ -101,6 +101,7 @@
     ~/.config/opencode/plugin/compaction-fallback.ts: config/opencode/plugin/compaction-fallback.ts
     ~/.config/opencode/plugin/secret-file-guard.ts: config/opencode/plugin/secret-file-guard.ts
     ~/.config/tmux-powerline: config/tmux-powerline
+    ~/.claude/statusline.sh: config/claude/statusline.sh
 
     # Fonts
     ~/.local/share/fonts/WifiFont.ttf: fonts/DejaVuSansMono-wifi-ramp.ttf

@@ -10,7 +10,7 @@ idiomatic_version_file_enable_tools = ['node', 'python', 'ruby', 'go']
 corepack = true
 
 [tools]
-opencode = "1.18.3"
+opencode = "2.4.3"
 oxlint = "1.95.0"
 node = "25.9.0"
 prettier = "3.8.2"

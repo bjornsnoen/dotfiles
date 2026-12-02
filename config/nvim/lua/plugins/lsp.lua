@@ -98,8 +98,12 @@ return {
         end
         -- We must do this here to ensure that the LSP servers are installed before we try to use them
         local masonLspConfig = require('mason-lspconfig')
+        -- Only install omnisharp through Mason when it is the selected C# server.
+        local ensure_installed = vim.tbl_filter(function(server)
+            return server ~= 'omnisharp' or csharp_server == 'omnisharp'
+        end, servers)
         masonLspConfig.setup({
-            ensure_installed = servers,
+            ensure_installed = ensure_installed,
             automatic_enable = false,
         })
         vim.keymap.set('n', '<Leader>[', function()

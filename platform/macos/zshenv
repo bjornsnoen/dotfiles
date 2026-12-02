@@ -23,3 +23,6 @@ fi
 
 # The shared zshrc assigns a Linux CA path before sourcing its local hook.
 _dotfiles_mac_requests_ca_bundle="${REQUESTS_CA_BUNDLE-}"
+
+# Work laptop uses Claude; there is no Codex/OpenAI login for the tmux quota segment.
+export TMUX_POWERLINE_SEG_CODEX_QUOTA_DISABLED=true
