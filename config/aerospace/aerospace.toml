@@ -1,0 +1,86 @@
+# AeroSpace config, mirroring the Hyprland keybinds (SUPER -> cmd).
+# Docs: https://nikitabobko.github.io/AeroSpace/guide
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Focus follows mouse is done by AutoRaise instead: AeroSpace's own version (0.21.3)
+# pulls you out of macOS native fullscreen (AeroSpace PR #2278). The mouse still
+# follows keyboard focus, so AutoRaise sees the pointer land on the focused window.
+focus-follows-mouse.enabled = false
+on-focus-changed = ['move-mouse window-lazy-center']
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+automatically-unhide-macos-hidden-apps = false
+# No persistent workspaces: they are created on the focused monitor on first visit
+# and removed again once empty, like Hyprland.
+
+key-mapping.preset = 'qwerty'
+
+# Same as Hyprland: gaps_in = 1, gaps_out = 0
+gaps.inner.horizontal = 1
+gaps.inner.vertical = 1
+gaps.outer.left = 0
+gaps.outer.bottom = 0
+gaps.outer.top = 0
+gaps.outer.right = 0
+
+# Option is AltGr in the US Norwegian layout, so nothing here binds plain alt.
+[mode.main.binding]
+    cmd-enter = 'exec-and-forget open -na kitty'
+
+    # Focus, as in Hyprland: j = left, k = right
+    cmd-j = 'focus left'
+    cmd-k = 'focus right'
+    cmd-ctrl-j = 'move left'
+    cmd-ctrl-k = 'move right'
+
+    cmd-ctrl-f = 'fullscreen'
+    cmd-ctrl-v = 'layout floating tiling'
+    cmd-ctrl-r = 'reload-config'
+    cmd-ctrl-o = 'move-workspace-to-monitor --wrap-around next'
+    cmd-ctrl-shift-j = 'move-workspace-to-monitor left'
+    cmd-ctrl-shift-k = 'move-workspace-to-monitor right'
+
+    cmd-ctrl-slash = 'layout tiles horizontal vertical'
+    cmd-ctrl-comma = 'layout accordion horizontal vertical'
+    cmd-ctrl-minus = 'resize smart -50'
+    cmd-ctrl-equal = 'resize smart +50'
+
+    cmd-1 = 'workspace 1'
+    cmd-2 = 'workspace 2'
+    cmd-3 = 'workspace 3'
+    cmd-4 = 'workspace 4'
+    cmd-5 = 'workspace 5'
+    cmd-6 = 'workspace 6'
+    cmd-7 = 'workspace 7'
+    cmd-8 = 'workspace 8'
+    cmd-9 = 'workspace 9'
+    cmd-0 = 'workspace 10'
+
+    cmd-ctrl-1 = 'move-node-to-workspace 1'
+    cmd-ctrl-2 = 'move-node-to-workspace 2'
+    cmd-ctrl-3 = 'move-node-to-workspace 3'
+    cmd-ctrl-4 = 'move-node-to-workspace 4'
+    cmd-ctrl-5 = 'move-node-to-workspace 5'
+    cmd-ctrl-6 = 'move-node-to-workspace 6'
+    cmd-ctrl-7 = 'move-node-to-workspace 7'
+    cmd-ctrl-8 = 'move-node-to-workspace 8'
+    cmd-ctrl-9 = 'move-node-to-workspace 9'
+    cmd-ctrl-0 = 'move-node-to-workspace 10'
+
+    cmd-ctrl-semicolon = 'mode service'
+
+[mode.service.binding]
+    esc = ['reload-config', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main'] # reset layout
+    f = ['layout floating tiling', 'mode main']
+    backspace = ['close-all-windows-but-current', 'mode main']

@@ -32,11 +32,15 @@
     - fzf
     - usage
 
+- tap:
+    - nikitabobko/tap
+
 - cask:
     - dotnet-sdk
     - kitty
     - bitwarden
     - karabiner-elements
+    - nikitabobko/tap/aerospace
     - font-fira-code-nerd-font
 
 - shell:
@@ -48,6 +52,7 @@
 - link:
     ~/.zshenv: platform/macos/zshenv
     ~/.zshrc.local: platform/macos/zshrc.local
+    ~/.config/aerospace: config/aerospace
     ~/.local/bin/bash: ${HOMEBREW_PREFIX}/bin/bash
     ~/.local/bin/readlink: ${HOMEBREW_PREFIX}/bin/greadlink
     ~/Library/Preferences/pnpm/rc: config/pnpm/rc
