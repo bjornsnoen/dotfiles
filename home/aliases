@@ -48,3 +48,5 @@ alias cx="OPENAI_API_KEY=\$(bw get notes openai | awk -F' = ' '{ print \$2 }') c
 alias oc="opencode"
 alias winget="winget.exe"
 alias wsl="wsl.exe"
+alias wtl="wt list"
+alias wts="wt switch"
