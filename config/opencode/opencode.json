@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "enabled_providers": ["openai", "ollama", "tabby", "opencode", "strata"],
+  "enabled_providers": ["openai", "ollama", "tabby", "opencode"],
   "model": "openai/gpt-6.2-sol",
   "small_model": "openai/gpt-6-luna",
   "plugins": [
@@ -45,31 +45,6 @@
       "name": "Ollama (local)",
       "options": {
         "baseURL": "http://localhost:11434"
-      }
-    },
-    "strata": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Strata (local)",
-      "options": {
-        "baseURL": "http://127.0.0.1:8080/v1",
-        "timeout": false
-      },
-      "models": {
-        "strata-coder": {
-          "name": "Strata Coder IQ1_M (128K)",
-          "family": "qwen3.8",
-          "reasoning": true,
-          "tool_call": true,
-          "interleaved": "reasoning_content",
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          },
-          "modalities": {
-            "input": ["text"],
-            "output": ["text"]
-          }
-        }
       }
     },
     "tabby": {
