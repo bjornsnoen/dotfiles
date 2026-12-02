@@ -1,0 +1,2 @@
+# Per-machine tools and settings, loaded by mise after config.toml
+config.local.toml
